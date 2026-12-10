@@ -1,902 +1,663 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <title>陈水洲 Shuizhou Chen | Academic Homepage</title>
-  <meta name="description" content="陈水洲的学术主页：AI for Science, Diffusion Models, Graph Foundation Models, Virtual Cells, Materials & Molecules." />
-  <style>
-    /* =========================
-       Base
-       ========================= */
-    :root {
-      --bg: #f8fafb;
-      --bg-soft: #f1f5f9;
-      --bg-grid: #e2e8f0;
-      --card: #ffffff;
-      --card-border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #1e40af;
-      --accent-2: #16a34a;
-      --accent-3: #d97706;
-      --accent-4: #dc2626;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-      --shadow-soft: 0 1px 4px rgba(15, 23, 42, 0.05);
-      --glow: 0 0 0 rgba(30, 64, 175, 0.1);
-      --maxw: 1100px;
-      --radius: 12px;
-      --transition: all 0.3s ease;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Rajdhani', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.6;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.01) 50%, transparent 100%);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .logo-flash {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(4.5rem, 10vw, 8rem);
-      letter-spacing: 0.6rem;
-      color: rgba(255, 255, 255, 0.12);
-      text-shadow: 0 0 12px rgba(74, 158, 255, 0.25), 0 0 26px rgba(74, 158, 255, 0.15);
-      opacity: 0.12;
-      pointer-events: none;
-      z-index: 20;
-      animation: logoFlash 15s ease-in-out infinite;
-    }
-
-    @keyframes logoFlash {
-      0%, 100% { opacity: 0.12; transform: scale(1.01); filter: blur(1px); }
-      10% { opacity: 0.20; transform: scale(1); filter: blur(0px); }
-      25% { opacity: 0.16; transform: scale(1.02); filter: blur(1px); }
-      40% { opacity: 0.18; transform: scale(0.99); filter: blur(0px); }
-      60% { opacity: 0.14; transform: scale(1.01); filter: blur(1px); }
-      80% { opacity: 0.10; transform: scale(1.03); filter: blur(2px); }
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: var(--transition);
-    }
-
-    a:hover {
-      text-decoration: underline;
-      color: var(--accent-3);
-      text-shadow: 0 0 10px rgba(74, 158, 255, 0.35);
-    }
-
-    .container {
-      width: min(var(--maxw), calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    .section {
-      padding: 36px 0;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      margin: 0 0 14px;
-      letter-spacing: 0.5px;
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      color: var(--text);
-      border-left: 4px solid var(--accent);
-      padding-left: 12px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin: 0 0 18px;
-      font-size: 0.98rem;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      transition: var(--transition);
-    }
-
-    .card:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.08);
-      transform: translateY(-2px);
-    }
-
-    /* =========================
-       Nav
-       ========================= */
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(248, 250, 251, 0.98);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .nav {
-      width: min(var(--maxw), calc(100% - 32px));
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 64px;
-      gap: 16px;
-    }
-
-    .brand {
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 600;
-      font-size: 1.1rem;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-      color: var(--text);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      transition: var(--transition);
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    /* =========================
-       Hero
-       ========================= */
-    .hero {
-      padding: 56px 0 28px;
-    }
-
-    .hero-card {
-      padding: 34px 28px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.9fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 14px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: rgba(74, 158, 255, 0.1);
-      border: 1px solid rgba(74, 158, 255, 0.2);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 600;
-      font-family: 'Rajdhani', sans-serif;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
-      line-height: 1.1;
-      font-family: 'Orbitron', monospace;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text);
-    }
-
-    .hero p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      font-weight: 500;
-      font-family: 'Rajdhani', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      text-decoration: none;
-      transition: var(--transition);
-    }
-
-    .btn.primary {
-      background: rgba(74, 158, 255, 0.1);
-      border-color: var(--accent);
-    }
-
-    .btn:hover {
-      text-decoration: none;
-      transform: translateY(-1px);
-      background: rgba(0, 0, 0, 0.05);
-      border-color: rgba(0, 0, 0, 0.15);
-    }
-
-    .hero-side {
-      display: grid;
-      gap: 14px;
-    }
-
-    .mini-card {
-      padding: 18px 18px;
-      border-radius: 18px;
-      background: #fafbfc;
-      border: 1px solid #e2e8f0;
-      transition: var(--transition);
-    }
-
-    .mini-card:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
-      background: #f0f4f8;
-    }
-
-    .mini-label {
-      color: var(--muted);
-      font-size: 0.86rem;
-      margin-bottom: 6px;
-    }
-
-    .mini-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .chip {
-      padding: 8px 12px;
-      border-radius: 6px;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      color: var(--text);
-      font-size: 0.8rem;
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      transition: var(--transition);
-    }
-
-    .chip:hover {
-      background: #e2e8f0;
-      border-color: #cbd5e1;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    /* =========================
-       Grid layouts
-       ========================= */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .stack {
-      display: grid;
-      gap: 16px;
-    }
-
-    /* =========================
-       Content cards
-       ========================= */
-    .content-card {
-      padding: 28px 28px;
-    }
-
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
-      padding: 16px 0;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .timeline-item:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .timeline-item:first-child {
-      padding-top: 0;
-    }
-
-    .timeline-title {
-      margin: 0 0 4px;
-      font-size: 1.06rem;
-      font-weight: 700;
-    }
-
-    .timeline-sub {
-      color: var(--muted);
-      margin: 0 0 6px;
-      font-size: 0.96rem;
-    }
-
-    .timeline-date {
-      color: var(--accent-4);
-      font-weight: 600;
-      font-family: 'Rajdhani', sans-serif;
-      white-space: nowrap;
-      align-self: start;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .inline-note {
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-
-    ul.clean {
-      margin: 8px 0 0 1.15em;
-      padding: 0;
-    }
-
-    ul.clean li {
-      margin: 6px 0;
-    }
-
-    .pub-list {
-      display: grid;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .pub-item {
-      padding: 16px 16px;
-      border-radius: 16px;
-      background: #fafbfc;
-      border: 1px solid #e2e8f0;
-      transition: var(--transition);
-    }
-
-    .pub-item:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
-      background: #f0f4f8;
-    }
-
-    .pub-item strong {
-      color: var(--text);
-    }
-
-    .pub-meta {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-top: 4px;
-    }
-
-    .highlight-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .highlight-list-horizontal {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .highlight {
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: #fafbfc;
-      border: 1px solid #e2e8f0;
-      transition: var(--transition);
-    }
-
-    .highlight:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
-      background: #f0f4f8;
-    }
-
-    .highlight-list-achievement {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    footer {
-      padding: 30px 0 40px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-family: 'Rajdhani', sans-serif;
-      text-align: center;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    /* =========================
-       Responsive
-       ========================= */
-    @media (max-width: 900px) {
-      .hero-card,
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding-top: 36px;
-      }
-
-      .hero-card {
-        padding: 24px 20px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .nav {
-        align-items: flex-start;
-        padding: 10px 0;
-      }
-
-      .nav-links {
-        gap: 10px;
-      }
-
-      .timeline-item {
-        grid-template-columns: 1fr;
-      }
-
-      .timeline-date {
-        white-space: normal;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陈水洲 Shuizhou Chen | 上海大学 · AI for Science</title>
+<meta name="description" content="陈水洲（Shuizhou Chen），上海大学计算机工程与科学学院硕博连读研究生。研究虚拟细胞、跨尺度生物推理、科学基础模型和材料逆向设计。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231d56c3'/%3E%3Cpath d='M11 14L24 8L29 24L15 31Z M11 14L29 24' stroke='white' stroke-width='2' fill='none'/%3E%3Cg fill='white'%3E%3Ccircle cx='11' cy='14' r='4'/%3E%3Ccircle cx='24' cy='8' r='3'/%3E%3Ccircle cx='29' cy='24' r='4'/%3E%3Ccircle cx='15' cy='31' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--ink:#112647;--text:#344762;--soft:#566b87;--blue:#1757bd;--line:#dde6f0;--pale:#f4f8fe;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;font:1rem/1.8 var(--sans);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+::selection{background:#d5e9ff;color:#102756}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a,button{touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #2c75cf;outline-offset:4px}
+p,h1,h2,h3,h4,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+strong,h1,h2,h3,h4{color:var(--ink)}
+svg{display:block;flex:none}
+.wrap{width:min(1120px,calc(100% - 9vw));margin-inline:auto}
+.i{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);backdrop-filter:blur(14px)}
+.bar,.brand,nav,.actions,.actions a,.quietlink,.linehead,.foot{display:flex;align-items:center}
+.bar,.linehead,.foot{justify-content:space-between;gap:16px}
+.bar{height:72px}
+.brand{gap:10px;font:600 1.4rem/1 var(--serif);letter-spacing:-.035em;color:var(--ink)}
+.brand:hover,nav a:hover,.actions a:hover{text-decoration:none}
+.brand svg{width:35px;height:38px}
+nav{gap:clamp(20px,2.7vw,42px);height:100%}
+nav a{position:relative;display:flex;align-items:center;color:var(--text);height:100%;font-size:.96rem;font-weight:500}
+nav a[aria-current],nav a:hover{color:var(--blue)}
+nav a[aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--blue)}
+#menu{display:none}
+.hero{position:relative;isolation:isolate;background:linear-gradient(108deg,#f8fbff 10%,#f0f6ff 68%,#edf6ff);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;display:flex;align-items:center;min-height:484px;padding-block:62px 65px}
+.bio{width:58%;z-index:1}
+.kicker{display:flex;align-items:center;gap:13px;font:650 .84rem/1.4 var(--sans);letter-spacing:.19em;color:var(--blue);text-transform:uppercase}
+.kicker:before{content:'';width:32px;height:2px;background:currentColor}
+h1{display:flex;align-items:baseline;gap:22px;margin:16px 0 19px;line-height:1.12}
+h1 span{font:normal clamp(3.25rem,5.4vw,4.75rem)/1.1 var(--serif);letter-spacing:-.045em}
+h1 b{font-size:clamp(1.6rem,2.15vw,2rem);font-weight:600;letter-spacing:.05em;white-space:nowrap}
+.bio p{max-width:615px;font-size:1.0625rem;line-height:1.95;text-wrap:pretty}
+.bio p+p{margin-top:8px}
+.bio strong{font-weight:600;white-space:nowrap}.role,.news p,h3{text-wrap:pretty}
+.actions{gap:12px;flex-wrap:wrap;margin-top:27px}
+.actions a{gap:9px;justify-content:center;min-height:44px;padding:8px 16px;color:var(--ink);font-size:.94rem;font-weight:550;border-radius:7px;border:1px solid #cbd9e9;background:#ffffffbd;transition:background .2s,border-color .2s}
+.actions a:hover{border-color:var(--blue);color:var(--blue);background:white}
+.actions .primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.actions .primary:hover{background:#103e91;color:#fff}
+#cell{position:absolute;pointer-events:none;width:59%;height:auto;right:-9%;mask-image:linear-gradient(90deg,transparent 0%,#000 21%,#000 85%,transparent);top:50%;transform:translateY(-50%);z-index:0}
+.section{padding:54px 0 58px;border-bottom:1px solid var(--line)}
+.linehead{margin-bottom:25px}
+h2{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:14px;font-size:1.7rem;font-weight:650;line-height:1.4;letter-spacing:.01em}
+h2 span{font:italic 1.23rem/1.4 var(--serif);color:#58718e;letter-spacing:0}
+.quietlink{font-size:.94rem;gap:7px;font-weight:500}
+#about{padding-top:43px;padding-bottom:42px}
+#about .linehead{margin-bottom:13px}
+.news li{display:grid;align-items:baseline;grid-template-columns:91px 1fr auto;gap:30px;position:relative;padding:11px 0}
+.news time,.date,.year{color:var(--soft);font:500 .96rem/1.7 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.news time{color:var(--blue);font-size:.96rem;letter-spacing:.025em}
+.news li:before,.news li:after{position:absolute;content:'';left:89px;top:0;bottom:0;width:1px;background:#cfdef1}
+.news li:first-child:before{top:25px}
+.news li:last-child:before{bottom:calc(100% - 25px)}
+.news li:after{height:7px;width:7px;border-radius:50%;top:22px;left:86px;background:#5085cc;box-shadow:0 0 0 4px white}
+.news li:first-child:after{background:var(--blue);box-shadow:0 0 0 4px #deedff}
+.news strong{margin-right:.35em;font-weight:650}
+.news a{display:flex;gap:7px;align-items:center;font-size:.91rem;color:#1c58a9}
+.news .i{width:16px;height:16px}
+.soft{background:#f7faff}
+.record{display:grid;grid-template-columns:215px 1fr;gap:18px;padding:25px 0;border-top:1px solid var(--line)}
+.record:last-child{padding-bottom:0}
+.date{padding-top:3px}
+h3{font-size:1.18rem;font-weight:650;line-height:1.6}
+.role{color:#285e9f;font-weight:500}
+.record p,.record ul{margin-top:7px}
+.record li{position:relative;padding-left:18px;margin-top:5px}
+.record li:before{content:'';position:absolute;width:5px;height:5px;top:.78em;left:1px;background:#7a9bc2;border-radius:50%}
+.record .mentor{margin-top:2px;color:var(--soft);font-size:.94rem}
+.record .mentor + p{margin-top:10px}
+#education{margin-top:36px;padding:23px 0 0;border-top:1px solid var(--line)}
+#education h3{display:flex;align-items:center;gap:8px}
+#education .i{color:var(--blue)}
+#education p{margin:5px 0 0}
+.filters{display:none;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.enhanced .filters{display:flex}
+.filters button,.more{padding:7px 16px;border:1px solid #d5e1ef;border-radius:6px;color:var(--text);background:white;font-size:.95rem;line-height:1.6}
+.filters button:hover,.more:hover{color:var(--blue);border-color:var(--blue)}
+.filters button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.legend{font-size:.92rem;color:var(--soft);margin-bottom:14px}
+.paper{display:grid;grid-template-columns:89px 1fr;gap:12px;padding:23px 0;border-top:1px solid var(--line);line-height:1.62}
+[hidden]{display:none!important}
+.paper h3{font-family:var(--sans);font-size:1.13rem;line-height:1.45;letter-spacing:-.01em}
+.paper h3 a{color:var(--ink)}
+.paper h3 a:hover{color:var(--blue)}
+.paper p{margin-top:6px}
+.paper .venue{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;font-size:.94rem;color:#465f7f}
+.venue a{font-weight:550}
+.paper sup{line-height:0;color:var(--blue)}
+.more{display:block;margin:15px auto 0;color:var(--blue);padding:9px 23px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.columns dl{margin-top:23px}
+dt{font-weight:600;color:var(--ink);margin-top:18px}
+dd{margin-top:4px}
+dd+dd{margin-top:9px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--blue);font-size:.95rem}
+details li{margin:10px 0;line-height:1.7}
+.foot{flex-wrap:wrap;padding:28px 0;color:var(--soft);font-size:.93rem}
+.foot div{display:flex;flex-wrap:wrap;gap:10px 23px}
+.foot a{color:var(--soft)}
+@media(max-width:1050px){
+  .bio{width:61%}.hero .wrap{min-height:440px;padding-block:48px}#cell{right:-12%;width:57%}
+  .actions{gap:8px}.actions a{padding:8px 12px}.record{grid-template-columns:175px 1fr}
+  nav{gap:20px}.bio p{font-size:1rem}h1{gap:15px}
+}
+@media(max-width:880px){
+  .bar{height:62px}html{scroll-padding-top:64px}.brand{font-size:1.26rem}
+  nav{gap:15px}nav a{font-size:.88rem}
+  .bio{width:62%}h1 span{font-size:2.85rem}h1 b{font-size:1.4rem}
+  .actions a{padding:7px 10px;font-size:.89rem;gap:6px}
+  .hero .wrap{padding-block:42px}#cell{width:58%;right:-14%}
+  .news li{gap:21px}.record{grid-template-columns:155px 1fr;gap:10px}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 40px)}
+  .bar{flex-wrap:wrap;height:auto;min-height:60px;gap:0}
+  .brand svg{width:30px}.brand{height:60px}
+  nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:0;height:auto;padding:4px 0 12px}
+  nav a{padding:10px 0;justify-content:center;font-size:.96rem}
+  nav a[aria-current]:after{display:none}
+  .enhanced #menu{display:grid;place-items:center;width:42px;height:42px;color:var(--ink)}
+  #menu svg{width:25px;height:25px}
+  .enhanced #menu[aria-expanded=false]+nav{display:none}
+  .hero .wrap{display:block;min-height:0;padding:0 0 35px}
+  .bio{width:100%;position:relative}
+  .kicker{font-size:.75rem;gap:9px}.kicker:before{width:22px}
+  .intro{position:relative;min-height:195px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:22px 0 15px}
+  h1{display:block;margin:13px 0 0}h1 span{font-size:clamp(2.35rem,6.4vw,3rem)}
+  h1 b{display:block;margin-top:8px;font-size:1.4rem;letter-spacing:.08em}
+  #cell{width:clamp(238px,48vw,276px);right:-5%;top:101px}
+  .bio p{line-height:1.85}.actions{margin-top:21px;gap:9px}.actions a{min-height:42px;padding:8px 12px}
+  .section,#about{padding:34px 0}.linehead{margin-bottom:20px}h2{font-size:1.4rem;column-gap:10px}h2 span{font-size:1.08rem}
+  .news li{grid-template-columns:1fr auto;gap:2px 8px;padding:12px 0 12px 21px}
+  .news time{font-size:.88rem}.news p{grid-column:1/-1;font-size:.97rem}.news a{grid-column:2;grid-row:1;font-size:.86rem}
+  .news li:before{left:4px}.news li:after{left:1px;top:21px}
+  .role{text-wrap:balance}.record{display:block;padding:20px 0}.date{display:block;margin-bottom:5px;font-size:.9rem}
+  h3,.paper h3{font-size:1.07rem}
+  .columns{display:block}.columns>section+section{border-top:1px solid var(--line);padding-top:30px;margin-top:30px}
+  .filters{gap:7px}.filters button{padding:6px 11px;font-size:.89rem}
+  .paper{display:block;padding:18px 0}.year{font-size:.9rem;color:var(--blue);display:block;margin-bottom:5px}
+  .paper p{font-size:.96rem}.paper{overflow-wrap:anywhere}
+  .quietlink{font-size:.87rem}.foot{gap:8px}.foot div{gap:8px 16px}
+}
+@media(max-width:520px){
+  h1 span{display:block;width:5em;line-height:1.02}h1 b{margin-top:10px;font-size:1.31rem}
+  .intro{min-height:219px}.hero .wrap{padding-bottom:30px}
+  #cell{right:-13%;width:min(68%,266px);top:111px}
+  .actions{gap:7px}.actions a{padding:7px 10px;font-size:.86rem;gap:5px}
+  .actions a .i{width:16px}.actions .primary{padding-inline:13px}
+  .linehead{gap:8px}.quietlink .i{display:none}
+  .linehead:has(.quietlink) h2 span{display:none}
+  .filters button{padding:6px 10px}.news li{padding-left:18px}
+}
+@media(max-width:365px){.wrap{width:calc(100% - 30px)}.actions a{padding:7px 8px!important}.actions{gap:5px}.actions a .i{display:none}#cell{right:-15%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,#cell,.filters,.more,.quietlink{display:none!important}.paper[hidden]{display:grid!important}.bio,.wrap{width:100%}.hero .wrap,.section{padding:15px 0;min-height:0}.paper,.record{break-inside:avoid}}
+</style>
 </head>
-<body>
-  <div class="nav-wrap">
-    <nav class="nav">
-      <div class="brand">Shuizhou Chen· Academic Homepage</div>
-      <div class="nav-links">
-        <a href="#about"><i class="fas fa-star"></i> 最新动态</a>
-        <a href="#education"><i class="fas fa-graduation-cap"></i> 教育</a>
-        <a href="#research"><i class="fas fa-flask"></i> 科研</a>
-        <a href="#projects"><i class="fas fa-project-diagram"></i> 项目</a>
-        <a href="#publications"><i class="fas fa-book"></i> 发表</a>
-        <a href="#competitions"><i class="fas fa-trophy"></i> 竞赛</a>
-        <a href="#skills"><i class="fas fa-cogs"></i> 技能</a>
-      </div>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v7"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.17c-3.22.69-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.57-.29-5.28-1.28-5.28-5.72 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></symbol>
+</svg>
+<header>
+  <div class="bar wrap">
+    <a class="brand" href="#top" aria-label="Shuizhou Chen 首页">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#2160c8" stroke-width="1.8" fill="none"><path d="m6 14 16-9 12 15-8 14-16-4-4-16 20 20-4-29M10 30l24-10-28-6"/></g><g fill="#1855bb"><circle cx="6" cy="14" r="4.8"/><circle cx="22" cy="5" r="3.6"/><circle cx="10" cy="30" r="3.2"/><circle cx="26" cy="34" r="4"/></g><circle cx="34" cy="20" r="5" fill="#1594ba"/></svg>
+      Shuizhou Chen
+    </a>
+    <button id="menu" aria-controls="links" aria-expanded="false" aria-label="导航菜单"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="links" aria-label="主导航">
+      <a href="#intro" aria-current="location">简介</a><a href="#about">最新动态</a><a href="#publications">论文成果</a><a href="#research">教育与科研</a><a href="#projects">合作项目</a><a href="#competitions">竞赛与技能</a>
     </nav>
   </div>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-card card">
-          <div>
-            <div class="eyebrow">AI for Science · Materials · Bio · Virtual Cells</div>
-            <h1>Shuizhou Chen</h1>
-            <h2>陈水洲</h2>
-            <p>
-              Hi 大家好，我是上海大学计算机工程与科学学院硕博连读研究生，曾在MicroSoft AI for Science，现于上海ai lab实习，方向为AIVC（虚拟细胞），热衷于研究新的ai技术，和新的生物科技
-              当前研究聚焦于Diffusion Models、Diffusion LM、Unified Foundation Models，Graph Foundation Models、多模态表示与对齐，
-              以及它们在 AIVC、材料与分子逆向设计、动态模拟中的应用。欢迎对相关内容感兴趣的朋友联系。
-            </p>
-            <div class="chips">
-              <div class="chip"><i class="fas fa-network-wired"></i> GNN</div>
-              <div class="chip"><i class="fas fa-wave-square"></i> Diffusion Models</div>
-              <div class="chip"><i class="fas fa-layer-group"></i> Graph Foundation Models</div>
-              <div class="chip"><i class="fas fa-dna"></i> AIVC</div>
-              <div class="chip"><i class="fas fa-atoms"></i> Materials & Molecules</div>
-              <div class="chip"><i class="fas fa-images"></i> Multimodal Alignment</div>
-            </div>
-            <div class="hero-actions">
-              <a class="btn primary" href="mailto:shuizhou@shu.edu.cn"><i class="fas fa-envelope"></i> 邮件联系</a>
-              <a class="btn" href="https://scholar.google.com/citations?user=vlVoFV4AAAAJ&hl=en" target="_blank" rel="noreferrer"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
-              <a class="btn" href="https://github.com/V-cyberpunk-01" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
-            </div>
-          </div>
-
-          <div class="hero-side">
-            <div class="mini-card">
-              <div class="mini-label">邮箱</div>
-              <div class="mini-value">shuizhou@shu.edu.cn</div>
-            </div>
-            <div class="mini-card">
-              <div class="mini-label">电话</div>
-              <div class="mini-value">(+86) 13207120996</div>
-            </div>
-            <div class="mini-card">
-              <div class="mini-label">当前身份</div>
-              <div class="mini-value">Shanghai University · PhD Track Student</div>
-            </div>
-          </div>
+</header>
+<main>
+  <section id="intro" class="hero">
+    <div class="wrap">
+      <div class="bio">
+        <div class="intro">
+          <div class="kicker" lang="en">AI for Science</div>
+          <h1><span lang="en">Shuizhou Chen</span> <b>陈水洲</b></h1>
+        </div>
+        <p>我在<strong>上海大学</strong>计算机工程与科学学院硕博连读，师从钱权教授。目前在<strong>上海人工智能实验室</strong>研究虚拟细胞与跨尺度生物推理。</p>
+        <p>我用生成模型和图神经网络预测细胞对扰动的响应，也研究如何从目标性质反推材料和分子的结构。我与<strong>东京大学</strong>合作开展几何深度学习研究，曾在 Microsoft AI for Science 参与 MatterGen 和 MatterSim 项目。</p>
+        <div class="actions">
+          <a class="primary" href="mailto:shuizhou@shu.edu.cn"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>联系我</a>
+          <a href="https://scholar.google.com/citations?user=vlVoFV4AAAAJ&amp;hl=en"><svg class="i" aria-hidden="true"><use href="#cap"/></svg>Google Scholar</a>
+          <a href="https://github.com/V-cyberpunk-01"><svg class="i" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
         </div>
       </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container">
-        <div class="content-card card">
-          <h2 class="section-title">最新动态</h2>
-          <p>
-            最近主要专注于基于 Diffusion Models 与 Graph Foundation Models 的多尺度建模，推进 AIVC（虚拟细胞）与材料/分子逆向设计方向的研究和落地。
-          </p>
-          <div class="highlight-list">
-            <div class="highlight">2025.11 – 至今：上海人工智能实验室（AIVC 虚拟细胞大模型研发）</div>
-            <div class="highlight">2025.09 – 2025.10：上海人工智能实验室（材料势函数建模、深度学习算法研发）</div>
-            <div class="highlight">2024.02：Microsoft AI4Science “明日之星”项目研究实习完成</div>
-          </div>
-
-          <h3 class="section-subtitle" style="margin-top: 24px;">近期成果</h3>
-          <div class="highlight-list-achievement">
-            <div class="highlight">🏆 Kaggle Competition Expert<br><span class="inline-note" style="font-size: 0.85rem;">Top 2%</span></div>
-            <div class="highlight">📋 已公开专利<br><span class="inline-note" style="font-size: 0.85rem;">1 项</span></div>
-            <div class="highlight">🔐 软件著作权<br><span class="inline-note" style="font-size: 0.85rem;">3 项</span></div>
-          </div>
-
-          <h3 class="section-subtitle" style="margin-top: 24px;">荣誉与资质</h3>
-          <div class="highlight-list-horizontal">
-            <div class="highlight">上海大学国家奖学金（2022）</div>
-            <div class="highlight">英语六级 607 分</div>
-            <div class="highlight">上海大学计算机学院学业奖学金第一名（2022）</div>
-          </div>
+      <canvas id="cell" width="1320" height="1080" aria-hidden="true"></canvas>
+    </div>
+  </section>
+  <section class="section wrap" id="about">
+    <div class="linehead"><h2>最新动态 <span lang="en">News</span></h2></div>
+    <ol class="news">
+      <li><time datetime="2026-10">2026.10</time><p><strong>CellChain</strong> 评估大模型在推理细胞扰动效应时，如何利用从分子到表型的跨尺度证据。</p><a href="https://arxiv.org/abs/2610.16346" aria-label="CellChain 预印本"><svg class="i" aria-hidden="true"><use href="#file"/></svg>arXiv</a></li>
+      <li><time datetime="2026-07">2026.07</time><p><strong>SciForge</strong> 将文献检索、代码执行和数据分析整合到可追溯的多模态科研工作台。</p><a href="https://arxiv.org/abs/2607.16038" aria-label="SciForge 预印本"><svg class="i" aria-hidden="true"><use href="#file"/></svg>arXiv</a></li>
+      <li><time datetime="2026-05">2026.05</time><p><strong>MatterSim-MT</strong> 用多任务基础模型统一预测材料的结构、动力学与物理性质。</p><a href="https://arxiv.org/abs/2605.07927" aria-label="MatterSim-MT 预印本"><svg class="i" aria-hidden="true"><use href="#file"/></svg>arXiv</a></li>
+      <li><time datetime="2026-04">2026.04</time><p><strong>VCBench</strong> 检验虚拟细胞模型能否泛化到新的细胞背景、扰动和数据集。</p><a href="https://arxiv.org/abs/2604.27646" aria-label="VCBench 预印本"><svg class="i" aria-hidden="true"><use href="#file"/></svg>arXiv</a></li>
+      <li><time datetime="2026-03">2026.03</time><p><strong>SCALE</strong> 从未配对的细胞群体学习扰动前后的基因表达分布变化。</p><a href="https://arxiv.org/abs/2603.17380" aria-label="SCALE 预印本"><svg class="i" aria-hidden="true"><use href="#file"/></svg>arXiv</a></li>
+    </ol>
+  </section>
+  <section class="section wrap" id="publications">
+    <div class="linehead"><h2>论文与学术成果 <span lang="en">Publications</span></h2><a class="quietlink" href="https://scholar.google.com/citations?user=vlVoFV4AAAAJ&amp;hl=en"><svg class="i" aria-hidden="true"><use href="#cap"/></svg>Google Scholar</a></div>
+    <div class="filters" role="group" aria-label="按研究方向筛选">
+      <button data-filter="recent" aria-pressed="true">近期</button>
+      <button data-filter="all" aria-pressed="false">全部</button>
+      <button data-filter="bio" aria-pressed="false">生物与科学发现</button>
+      <button data-filter="foundation" aria-pressed="false">科学基础模型</button>
+      <button data-filter="geometry" aria-pressed="false">生成建模与几何学习</button>
+      <button data-filter="other" aria-pressed="false">其他论文</button>
+      <button data-filter="poster" aria-pressed="false">会议海报</button>
+    </div>
+    <p class="legend">† 共同贡献　 * 第一通讯作者</p>
+    <div id="papers">
+      <article class="paper" data-topic="bio">
+        <span class="year">2026</span>
+        <div>
+          <h3 lang="en"><a href="https://arxiv.org/abs/2610.16346">CellChain: Benchmarking Cross-Scale Evidence Use for Perturbation Reasoning</a></h3>
+          <p>Xue Xia<sup>†</sup>, Yue Wang<sup>†</sup>, <strong>Shuizhou Chen</strong><sup>†</sup>, Lang Yu, Hao Wu, Wenxuan Huang, Chengkai Yao, Zhangyang Gao, Siqi Sun</p>
+          <p class="venue"><span>预印本</span><a href="https://arxiv.org/abs/2610.16346">arXiv:2610.16346</a></p>
         </div>
-      </div>
-    </section>
-
-    <section id="education" class="section">
-      <div class="container">
-        <div class="content-card card">
-          <h2 class="section-title">教育经历</h2>
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-university" style="color: var(--accent); margin-right: 8px;"></i>上海大学 · 上海</div>
-              <div class="timeline-sub">硕博连读研究生，计算机工程与科学学院</div>
-              <div class="inline-note">导师：钱权教授</div>
-            </div>
-            <div class="timeline-date">2021.09 – 至今</div>
-          </div>
+      </article>
+      <article class="paper" data-topic="bio">
+        <span class="year">2026</span>
+        <div>
+          <h3 lang="en"><a href="https://arxiv.org/abs/2607.16038">SciForge: An AI-Native, Multimodal Workbench for Scientific Discovery</a></h3>
+          <p>SciForge Team, Zhangyang Gao, Minghao Fang, …, <strong>Shuizhou Chen</strong></p>
+          <p class="venue"><span>预印本</span><a href="https://arxiv.org/abs/2607.16038">arXiv:2607.16038</a></p>
         </div>
-      </div>
-    </section>
-
-    <section id="research" class="section">
-      <div class="container">
-        <div class="content-card card">
-          <h2 class="section-title">科研经历</h2>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-building" style="color: var(--accent); margin-right: 8px;"></i>东京大学 · 日本</div>
-              <div class="timeline-sub">境外合作研究（几何深度学习方向）</div>
-              <div class="inline-note">Mentor：Ichigaku Takigawa 教授（东京大学）</div>
-              <ul class="clean">
-                <li>参与日本 JSPS KAKENHI 国际合作项目 (Grant: 24K23848, 25K03174)</li>
-                <li>围绕材料/催化性质预测中的几何深度学习与领域模型开展研究。</li>
+      </article>
+      <article class="paper" data-topic="foundation">
+        <span class="year">2026</span>
+        <div>
+          <h3 lang="en"><a href="https://arxiv.org/abs/2605.07927">MatterSim-MT: A Multi-Task Foundation Model for In Silico Materials Characterization</a></h3>
+          <p>Han Yang<sup>†</sup>, Xixian Liu<sup>†</sup>, Chenxi Hu<sup>†</sup>, …, <strong>Shuizhou Chen</strong><sup>†</sup>, et al.</p>
+          <p class="venue"><span>预印本 · Nature 在审</span><a href="https://arxiv.org/abs/2605.07927">arXiv:2605.07927</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="bio">
+        <span class="year">2026</span>
+        <div>
+          <h3 lang="en"><a href="https://arxiv.org/abs/2604.27646">VCBench: Benchmarking virtual cell models for in-the-wild perturbation response</a></h3>
+          <p>Xinjie Mao, Songming Zhang, Qianhong Wen, Xiangyu Wen, Kedu Jin, Sheng Xu, Hao Wu, Lang Yu, Yuqiang Li, Lei Bai, Qi Liu, Ning Ding, Siqi Sun, Zhangyang Gao, <strong>Shuizhou Chen</strong><sup>*</sup></p>
+          <p class="venue"><span>预印本 · Nature Machine Intelligence 在审</span><a href="https://arxiv.org/abs/2604.27646">arXiv:2604.27646</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="bio">
+        <span class="year">2026</span>
+        <div>
+          <h3 lang="en"><a href="https://arxiv.org/abs/2603.17380">SCALE: Scalable Conditional Atlas-Level Endpoint Transport for Virtual Cell Perturbation Prediction</a></h3>
+          <p><strong>Shuizhou Chen</strong><sup>†</sup>, Lang Yu<sup>†</sup>, Xueqin Lin<sup>†</sup>, Xinjie Mao<sup>†</sup>, Songming Zhang<sup>†</sup>, Xinyu Gu<sup>†</sup>, et al.</p>
+          <p class="venue"><span>预印本</span><a href="https://arxiv.org/abs/2603.17380">arXiv:2603.17380</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="geometry">
+        <span class="year">2025</span>
+        <div>
+          <h3 lang="en"><a href="https://openreview.net/forum?id=g6Sj1OFjAu">CompGen: A Conditional Generation Framework for Inverse Composition Design of Catalytic Surfaces</a></h3>
+          <p><strong>Shuizhou Chen</strong><sup>†</sup>, Chenghan Sun<sup>†</sup>, Zhiyuan Liu, Andi Han, Ichigaku Takigawa, Quan Qian</p>
+          <p class="venue"><span>NeurIPS 2025 Workshops · AI for Science &amp; AI4Mat</span><a href="https://openreview.net/forum?id=g6Sj1OFjAu">OpenReview</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="other">
+        <span class="year">2025</span>
+        <div>
+          <h3 lang="en"><a href="https://arxiv.org/abs/2503.11568">Probing the Limit of Heat Transfer in Inorganic Crystals with Deep Learning</a></h3>
+          <p>Jielan Li<sup>†</sup>, Zekun Chen<sup>†</sup>, …, <strong>Shuizhou Chen</strong>, et al.</p>
+          <p class="venue"><span>预印本 · Science 在审</span><a href="https://arxiv.org/abs/2503.11568">arXiv:2503.11568</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="other">
+        <span class="year">2025</span>
+        <div>
+          <h3 lang="en"><a href="https://doi.org/10.1039/D5DD00079C">Predefined Attention-Focused Mechanism Using Center-Environment Features: A Machine Learning Study of Alloying Effects on the Stability of Nb₅Si₃ Alloys</a></h3>
+          <p>Yuchao Tang, Bin Xiao, <strong>Shuizhou Chen</strong>, Quan Qian, Yi Liu</p>
+          <p class="venue"><span>Digital Discovery 4, 1870–1883</span><a href="https://doi.org/10.1039/D5DD00079C">DOI</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="foundation">
+        <span class="year">2024</span>
+        <div>
+          <h3 lang="en"><a href="https://arxiv.org/abs/2405.04967">MatterSim: A Deep Learning Atomistic Model Across Elements, Temperatures and Pressures</a></h3>
+          <p>Han Yang<sup>†</sup>, Chenxi Hu<sup>†</sup>, Yichi Zhou<sup>†</sup>, …, <strong>Shuizhou Chen</strong><sup>†</sup>, et al.</p>
+          <p class="venue"><span>预印本 · Microsoft Research</span><a href="https://arxiv.org/abs/2405.04967">arXiv:2405.04967</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="poster">
+        <span class="year">2024</span>
+        <div>
+          <h3 lang="en">Comparative Analysis of Domain-Specific and Geometric Deep Learning Models in Chemical Property Predictions</h3>
+          <p>Chenghan Sun<sup>†</sup>, <strong>Shuizhou Chen</strong><sup>†</sup>, Zekun Chen<sup>†</sup>, Wang-Yeuk Kong, Ichigaku Takigawa</p>
+          <p class="venue"><span>会议海报 · Information-Based Induction Sciences and Machine Learning (IBIS 2024) · 日本埼玉，2024 年 11 月</span></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="other">
+        <span class="year">2022</span>
+        <div>
+          <h3 lang="en"><a href="https://doi.org/10.1016/j.matdes.2022.111092">ALDS: An Active Learning Method for Multi-Source Materials Data Screening and Materials Design</a></h3>
+          <p><strong>Shuizhou Chen</strong>, He Cao, Qiubao Ouyang, Xing Wu, Quan Qian</p>
+          <p class="venue"><span>Materials &amp; Design 223, 111092</span><a href="https://doi.org/10.1016/j.matdes.2022.111092">DOI</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="other">
+        <span class="year">2022</span>
+        <div>
+          <h3 lang="en"><a href="https://doi.org/10.1021/acsomega.2c01839">Machine Learning-Assisted Design of Yttria-Stabilized Zirconia Thermal Barrier Coatings with High Bonding Strength</a></h3>
+          <p>Pengcheng Xu, Can Chen, <strong>Shuizhou Chen</strong>, Wencong Lu, Quan Qian, Yi Zeng</p>
+          <p class="venue"><span>ACS Omega 7, 21052–21061</span><a href="https://doi.org/10.1021/acsomega.2c01839">DOI</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="other">
+        <span class="year">2022</span>
+        <div>
+          <h3 lang="zh-CN"><a href="https://www.journal.shu.edu.cn/CN/abstract/abstract18944.shtml">数据驱动的铝基复合材料性能预测和逆向设计</a></h3>
+          <p><strong>陈水洲</strong>，王晓书，欧阳求保，张瑞</p>
+          <p class="venue"><span>上海大学学报（自然科学版）28 (3), 512–522</span><a href="https://www.journal.shu.edu.cn/CN/abstract/abstract18944.shtml">期刊原文</a></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="geometry">
+        <span class="year">在审</span>
+        <div>
+          <h3 lang="en">EPIC-SMAtt: Termini-Constrained Attention for Soft Polymerization Topology Learning from Monomer Graphs</h3>
+          <p><strong>Shuizhou Chen</strong><sup>†</sup>, Lidong Chen<sup>†</sup>, Quan Qian, Wei Xie</p>
+          <p class="venue"><span>npj Computational Materials 在审</span></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="geometry">
+        <span class="year">在审</span>
+        <div>
+          <h3 lang="en">3D-Equivariant Local Augmentation GNN for Formation Energy in Doped Crystals</h3>
+          <p><strong>Shuizhou Chen</strong>, Quan Qian</p>
+          <p class="venue"><span>Journal of Chemical Information and Modeling 在审</span></p>
+        </div>
+      </article>
+      <article class="paper" data-topic="geometry">
+        <span class="year">撰写中</span>
+        <div>
+          <h3 lang="en">PolyX: A Unified Framework for Polyimide Property Prediction, Conditional Generation, and Calibration with DSC Measurements</h3>
+          <p><strong>Shuizhou Chen</strong><sup>†</sup>, Lidong Chen<sup>†</sup>, Lyuwen Fu, Bili Xu, Jiong Yang, Yunhua Yang, Quan Qian, Wei Xie</p>
+          <p class="venue"><span>稿件准备中</span></p>
+        </div>
+      </article>
+    </div>
+    <button class="more" id="more" aria-controls="papers" aria-expanded="false" hidden>展开全部成果</button>
+  </section>
+  <section class="section soft" id="research">
+    <div class="wrap">
+      <div class="linehead"><h2>科研经历 <span lang="en">Research Experience</span></h2></div>
+      <article class="record">
+        <div class="date">2025.11 – 至今</div>
+        <div>
+          <h3>上海人工智能实验室</h3>
+          <div class="role">生命科学大模型实习生 · 虚拟细胞与跨尺度生物推理</div>
+          <p class="mentor">指导老师　孙思琦</p>
+          <ul>
+            <li><strong>SCALE</strong>　设计共享集合编码器和条件 DiT 流模型，预测基因、药物和细胞因子扰动后的基因表达分布。</li>
+            <li><strong>大规模训练与评测</strong>　基于 BioNeMo 和 LMDB 搭建分布式训练流程，在 Replogle、Tahoe-100M 和 PBMC 等数据集上评估表达变化、差异基因与响应方向的预测表现。</li>
+            <li><strong>VCBench</strong>　承担主要修订工作，分析数据划分、合并策略与评价指标如何影响模型排名和泛化结论。</li>
+            <li><strong>CellChain</strong>　主导跨尺度推理任务定义、数据组织与技术路线设计，研究模型如何结合靶点、通路、基因响应和细胞表型等证据解释扰动效应。</li>
+            <li><strong>SciForge</strong>　参与科研智能体平台研究与论文撰写，探索如何记录研究过程、追溯证据，并让研究者在目标确认与证据审阅时介入。</li>
+          </ul>
+        </div>
+      </article>
+      <article class="record">
+        <div class="date">2025.03 – 至今</div>
+        <div>
+          <h3>东京大学</h3>
+          <div class="role">合作研究 · 几何深度学习</div>
+          <p class="mentor">指导老师　Ichigaku Takigawa 教授</p>
+          <ul>
+            <li><strong>原子偏电荷基准</strong>　构建包含超过 17.7 万个分子构型的数据集，评估 SOAP+MLR、DimeNet、ViSNet、UniMol+ 等模型在 8 类原子部分电荷预测任务中的表现。</li>
+            <li><strong>分子模型迁移</strong>　在节点级量子性质预测实验中，从头训练的 UniMol+ 优于直接微调的版本，揭示了图级预训练向节点级任务迁移的局限。</li>
+            <li><strong>CompGen</strong>　将催化表面逆向设计转化为双壳层元素组成生成问题，结合化学信息自编码器与潜空间扩散模型，在 OC20 到高熵合金表面的迁移中评估零样本、少样本和 LoRA 适配能力。</li>
+          </ul>
+        </div>
+      </article>
+      <article class="record">
+        <div class="date">2025.09 – 2025.11</div>
+        <div>
+          <h3>上海人工智能实验室</h3>
+          <div class="role">材料科学大模型实习生 · 势函数</div>
+          <p class="mentor">指导老师　郝红霞</p>
+          <p>以 E2Former 为基线，在球谐卷积中引入 Graph Transformer 架构和平滑函数，研究如何兼顾势函数的计算速度与预测精度。</p>
+        </div>
+      </article>
+      <article class="record">
+        <div class="date">2023.07 – 2024.02</div>
+        <div>
+          <h3>Microsoft AI for Science</h3>
+          <div class="role">“明日之星”项目研究实习生</div>
+          <p class="mentor">指导老师　Hongxia Hao、Han Yang、Ziheng Lu、Haiguang Liu</p>
+          <ul>
+            <li><strong>MatterGen</strong>　参与周期性晶体材料的扩散模型与条件生成模块设计，研究生成过程中如何满足周期性与空间群约束，并参与特定材料的微调和生成任务。</li>
+            <li><strong>MatterSim 与 MatterSim-MT</strong>　参与极端条件下合金材料的势函数建模，在 Materials Project 数据上开展预训练与微调，对比微调和从头训练的性能，并参与论文撰写。</li>
+          </ul>
+        </div>
+      </article>
+      <article class="record" id="education">
+        <div class="date">2021.09 – 至今</div>
+        <div><h3><svg class="i" aria-hidden="true"><use href="#cap"/></svg>教育经历 · 上海大学</h3>
+          <p>计算机工程与科学学院，硕博连读研究生。导师为钱权教授。</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="section wrap" id="projects">
+    <div class="linehead"><h2>科研项目与合作 <span lang="en">Projects</span></h2></div>
+    <article class="record">
+      <div class="date">2025.03 – 至今</div>
+      <div><h3>日本 JSPS KAKENHI 国际合作项目</h3>
+        <p>与东京大学、北海道大学 WPI-ICReDD、RIKEN 和悉尼大学合作，研究材料、催化及化学性质预测中的几何深度学习与领域模型，参与方法设计、实验分析和论文撰写。</p>
+        <p class="mentor">资助编号　24K23848、25K03174</p></div>
+    </article>
+    <article class="record">
+      <div class="date">2024.06 – 至今</div>
+      <div><h3>海量多源异构材料数据质量分级与全生命周期质量评价技术</h3>
+        <div class="role">重点新材料研发及应用国家科技重大专项</div>
+        <p>作为技术骨干及核心成员，参与材料基因工程多源异构数据质量评价技术的项目申请、实施与研究。申请阶段的材料撰写贡献在学生中排名第一。</p></div>
+    </article>
+    <article class="record">
+      <div class="date">2023 – 至今</div>
+      <div><h3>云南省稀贵金属材料基因工程（二期）</h3>
+        <div class="role">云南省重大科技专项</div>
+        <p>作为核心算法研发成员参与 MaterialGPT 的研发，基于 LLaMA 构建材料领域大语言模型。负责整理材料文献语料、开展 LoRA 微调，并在 A100 80GB 平台上完成量化部署。</p></div>
+    </article>
+    <article class="record">
+      <div class="date">2023 – 至今</div>
+      <div><h3>同／异质 SiCp/Al 复合材料构件激光智能焊接技术与装备</h3>
+        <div class="role">“十四五”国家重点研发计划“增材制造与激光制造”专项</div>
+        <p>作为技术骨干，参与焊接全生命周期数据库建设与数据挖掘。</p></div>
+    </article>
+    <article class="record">
+      <div class="date">2021 – 2022</div>
+      <div><h3>材料基因工程专用数据库平台建设与示范应用</h3>
+        <div class="role">国家重点研发项目</div>
+        <p>为数据库平台设计并集成机器学习算法和材料逆向设计功能。</p></div>
+    </article>
+    <article class="record">
+      <div class="date">2021 – 2022</div>
+      <div><h3>云南省稀贵金属材料基因工程（一期）</h3>
+        <div class="role">云南省重大科技专项</div>
+        <p>作为算法研发成员，负责集成学习方法的实现与部署。</p></div>
+    </article>
+  </section>
+  <div class="section soft" id="competitions">
+    <div class="wrap columns">
+      <section>
+        <h2>竞赛与荣誉 <span lang="en">Awards</span></h2>
+        <dl>
+          <dt>Kaggle Competition Expert · Top 2%</dt>
+          <dd>自然语言处理竞赛两枚银牌，计算机视觉竞赛一枚银牌。
+            <details><summary>查看三项竞赛</summary>
+              <ul>
+                <li><strong>Jigsaw Rate Severity of Toxic Comments</strong><br>使用 Ridge、fastText 和改进的 RoBERTa 对评论的毒性程度排序。</li>
+                <li><strong>CommonLit Readability Prize</strong><br>评估面向 3 至 12 年级学生的文学段落的阅读难度。</li>
+                <li><strong>RANZCR CLiP – Catheter and Line Position Challenge</strong><br>使用混合视觉模型判断胸部 X 光片中导管的位置是否正确。</li>
               </ul>
-            </div>
-            <div class="timeline-date">2025.03 – 至今</div>
-          </div>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-robot" style="color: var(--accent); margin-right: 8px;"></i>上海人工智能实验室</div>
-              <div class="timeline-sub">生命科学大模型实习生（虚拟细胞方向）</div>
-              <div class="inline-note">Mentor：孙思琦老师，高张阳老师</div>
-              <ul class="clean">
-                <li>Virtual Cell Research：建模 control / pert 基因转录组中的扰动问题。</li>
-                <li>设计 conditional flow model，拟合特定条件下 control 组细胞到 pert 状态的群体迁移。</li>
-              </ul>
-            </div>
-            <div class="timeline-date">2025.11 – 至今</div>
-          </div>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-robot" style="color: var(--accent); margin-right: 8px;"></i>上海人工智能实验室</div>
-              <div class="timeline-sub">材料科学大模型实习生（势函数方向）</div>
-              <div class="inline-note">Mentor：郝红霞老师</div>
-              <ul class="clean">
-                <li>以 E2Former 为基线开发新型深度学习势函数算法。</li>
-                <li>在球谐卷积基础上引入 Graph Transformer 与平滑函数设计，在保持速度的前提下提升预测性能。</li>
-              </ul>
-            </div>
-            <div class="timeline-date">2025.09 – 2025.10</div>
-          </div>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fab fa-microsoft" style="color: var(--accent); margin-right: 8px;"></i>Microsoft AI4Science</div>
-              <div class="timeline-sub">明日之星项目研究实习生</div>
-              <div class="inline-note">Mentor：Dr. Hongxia Hao, Dr. Han Yang, Dr. Ziheng Lu and Dr. Haiguang Liu</div>
-              <ul class="clean">
-                <li><strong>MatterGen</strong>：面向固体周期性材料逆向生成，参与 diffusion score-based model 设计与 conditional generation block 开发。</li>
-                <li><strong>MatterSim</strong>：参与极端条件下合金材料势函数建模、MP 数据预训练与微调、fine-tuning 与 train-from-scratch 横向比较及论文撰写。</li>
-              </ul>
-            </div>
-            <div class="timeline-date">2023.07 – 2024.02</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="content-card card">
-          <h2 class="section-title">科研项目与合作经历</h2>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-certificate" style="color: var(--accent); margin-right: 8px;"></i>国家重点研发项目《材料基因工程专用数据库平台建设与示范应用》</div>
-              <div class="timeline-sub">算法研发成员</div>
-              <div class="inline-note">为平台设计并集成机器学习算法和材料逆向设计相关功能。</div>
-            </div>
-            <div class="timeline-date">2021 – 2022</div>
-          </div>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-map-pin" style="color: var(--accent); margin-right: 8px;"></i>云南省重大科技专项《云南省稀贵金属材料基因工程（一期 2020）》</div>
-              <div class="timeline-sub">算法研发成员</div>
-              <div class="inline-note">实现集成机器学习方法与部署等工作。</div>
-            </div>
-            <div class="timeline-date">2021 – 2022</div>
-          </div>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-map-pin" style="color: var(--accent); margin-right: 8px;"></i>云南省重大科技专项《云南省稀贵金属材料基因工程（二期 2023）》</div>
-              <div class="timeline-sub">算法研发成员</div>
-              <div class="inline-note">设计以 GPT 为导向的材料类 LLM 架构并落地 Material GPT。</div>
-            </div>
-            <div class="timeline-date">2023 – 至今</div>
-          </div>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-industry" style="color: var(--accent); margin-right: 8px;"></i>"十四五"国家重点研发计划"增材制造与激光制造"专项</div>
-              <div class="timeline-sub">技术骨干</div>
-              <div class="inline-note">参与“同/异质 SiCp/Al 复合材料构件激光智能焊接技术与装备”项目及焊接全生命周期数据库与数据挖掘工作。</div>
-            </div>
-            <div class="timeline-date">2023 – 至今</div>
-          </div>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-flask" style="color: var(--accent); margin-right: 8px;"></i>重点新材料研发及应用国家科技重大专项《海量多源异构材料数据质量分级与全生命周期质量评价技术》</div>
-              <div class="timeline-sub">技术骨干及核心成员</div>
-              <div class="inline-note">参与项目申请、落地和相关研究；项目申请阶段材料撰写贡献学生顺位第一。</div>
-            </div>
-            <div class="timeline-date">2024.06 – 至今</div>
-          </div>
-
-          <div class="timeline-item">
-            <div>
-              <div class="timeline-title"><i class="fas fa-globe" style="color: var(--accent); margin-right: 8px;"></i>日本 JSPS KAKENHI 国际合作项目</div>
-              <div class="timeline-sub">合作单位：东京大学、北海道大学 WPI-ICReDD、RIKEN</div>
-              <div class="inline-note">围绕材料/催化/化学性质预测中的几何深度学习与领域模型开展研究，参与方法设计、实验分析与论文撰写。Grant Number: 24K23848, 25K03174.</div>
-            </div>
-            <div class="timeline-date">2025.03 – 至今</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="publications" class="section">
-      <div class="container">
-        <div class="content-card card">
-          <h2 class="section-title">发表</h2>
-          <p class="section-subtitle">† indicates equal contributions</p>
-
-          <div class="pub-list">
-            <div class="pub-item">
-              <strong>Shuizhou Chen</strong>, He Cao, Qiubao Ouyang, Xing Wu, Quan Qian.
-              <a href="https://doi.org/10.1016/j.matdes.2022.111092" target="_blank" rel="noreferrer" style="color: var(--accent);">"ALDS: An active learning method for multi-source materials data screening and materials design"</a>.
-              <div class="pub-meta">Materials &amp; Design 223 · 111092, 2022</div>
-            </div>
-
-            <div class="pub-item">
-              <strong>Shuizhou Chen</strong>, Chenghan Sun, Zhiyuan Liu, Andi Han, Ichigaku Takigawa, Quan Qian.
-              <a href="https://openreview.net/pdf?id=xzaFhrVIck" target="_blank" rel="noreferrer" style="color: var(--accent);">"CompGen: A Conditional Generation Framework for Inverse Composition Design of Catalytic Surfaces"</a>.
-              <div class="pub-meta">NeurIPS 2025 Workshop AI4Science &amp; AI4Mat</div>
-            </div>
-
-            <div class="pub-item">
-              <strong>Shuizhou Chen</strong>, Yuchao Tang, Wenbin Ye, Yi Liu, Quan Qian.
-              “Beyond global: 3D Equivalent Local Augmentation Deep Graph Neural Networks for Formation Energy Prediction on Doping Crystal Structure”.
-              <div class="pub-meta">JCPC · under review</div>
-            </div>
-
-            <div class="pub-item">
-              <strong>Shuizhou Chen</strong>, Lidong Chen, Lyuwen Fu, Bili Xu, Jiong Yang, Yunhua Yang, Tong-Yi Zhang, Quan Qian, Wei Xie.
-              “PolyX: AI-Driven Polyimide Design with Hybrid GNN-Transformer Frameworks”.
-              <div class="pub-meta">Manuscript in preparation</div>
-            </div>
-
-            <div class="pub-item">
-              <strong>Shuizhou Chen†</strong>, Lidong Chen†,  Quan Qian, Wei Xie.
-              “Segment Mask Attention GNN: an exclusive Graph Transformer for polymer representation”.
-              <div class="pub-meta">NPJ Computational Materials · under review</div>
-            </div>
-
-            <div class="pub-item">
-              Han Yang†, Chenxi Hu†, Yichi Zhou†, Xixian Liu†, Yu Shi†, Jielan Li†, Guanzhi Li†, Zekun Chen†, <strong>Shuizhou Chen†</strong>, et al.
-              <a href="https://arxiv.org/abs/2405.04967" target="_blank" rel="noreferrer" style="color: var(--accent);">"MatterSim: A Deep Learning Atomistic Model Across Elements, Temperatures and Pressures"</a>.
-              <div class="pub-meta">arXiv preprint arXiv:2405.04967, 2024</div>
-            </div>
-
-            <div class="pub-item">
-              Jielan Li, Zekun Chen, Qian Wang, Han Yang, Ziheng Lu, Guanzhi Li, <strong>Shuizhou Chen</strong>, et al.
-              <a href="https://arxiv.org/abs/2503.11568" target="_blank" rel="noreferrer" style="color: var(--accent);">"Probing the Limit of Heat Transfer in Inorganic Crystals with Deep Learning"</a>.
-              <div class="pub-meta">arXiv preprint arXiv:2503.11568, 2025</div>
-            </div>
-
-            <div class="pub-item">
-              Chenghan Sun†, <strong>Shuizhou Chen†</strong>, Zekun Chen†, Wang-Yeuk Kong, Ichigaku Takigawa.
-              “Comparative Analysis of Domain-Specific and Geometric Deep Learning Models in Chemical Property Predictions”.
-              <div class="pub-meta">Poster · Information-Based Induction Sciences and Machine Learning · Saitama, Japan · Nov. 2024</div>
-            </div>
-
-            <div class="pub-item">
-              Xu P, Chen C, <strong>Shuizhou Chen</strong>, et al.
-              <a href="https://doi.org/10.1021/acsomega.2c03000" target="_blank" rel="noreferrer" style="color: var(--accent);">"Machine learning-assisted design of yttria-stabilized zirconia thermal barrier coatings with high bonding strength"</a>.
-              <div class="pub-meta">ACS Omega 7 (24), 21052-21061, 2022</div>
-            </div>
-
-            <div class="pub-item">
-              Yuchao Tang, Bin Xiao, <strong>Shuizhou Chen</strong>, Quan Qian, Yi Liu.
-              <a href="https://doi.org/10.1039/D5DD00242G" target="_blank" rel="noreferrer" style="color: var(--accent);">"Predefined attention-focused mechanism using center-environment features: a machine learning study of alloying effects on the stability of Nb5Si3 alloys"</a>.
-              <div class="pub-meta">Digital Discovery 4 (7), 1870-1883, 2025</div>
-            </div>
-
-            <div class="pub-item">
-              <a href="https://arxiv.org/pdf/2603.17380" target="_blank" rel="noreferrer" style="color: var(--accent);"><strong>SCALE</strong>: Scalable Conditional Atlas-Level Endpoint Transport for Virtual Cell Perturbation Prediction</a>.
-              <div class="pub-meta">arXiv preprint arXiv:2603.17380</div>
-            </div>
-
-            <div class="pub-item">
-              <strong>陈水洲</strong>，王晓书，欧阳求保，张瑞。<a href="https://doi.org/10.13918/j.issn1007-7626.2022.03.001" target="_blank" rel="noreferrer" style="color: var(--accent);">《数据驱动的铝基复合材料性能预测和逆向设计》</a>。
-              <div class="pub-meta">《上海大学学报自然科学版》28 (3), 512-522, 2022</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="competitions" class="section">
-      <div class="container grid-2">
-        <div class="content-card card">
-          <h2 class="section-title">竞赛经历</h2>
-          <div class="highlight-list">
-            <div class="highlight">
-              <i class="fas fa-medal" style="color: var(--accent-4); margin-right: 8px;"></i><strong>Kaggle 竞赛</strong><br />
-              NLP 类比赛两次银牌，CV 类比赛一次银牌。
-            </div>
-            <div class="highlight">
-              <i class="fas fa-comments" style="color: var(--accent); margin-right: 8px;"></i><strong>Jigsaw Rate Severity of Toxic Comments</strong><br />
-              评论间相似度排序，baseline 使用 Ridge + fastText + Improved RoBERTa。
-            </div>
-            <div class="highlight">
-              <i class="fas fa-book" style="color: var(--accent); margin-right: 8px;"></i><strong>CommonLit Readability Prize</strong><br />
-              文本分类任务，评定 3–12 年级课堂使用的文学段落复杂程度。
-            </div>
-            <div class="highlight">
-              <i class="fas fa-image" style="color: var(--accent); margin-right: 8px;"></i><strong>RANZCR CLiP - Catheter and Line Position Challenge</strong><br />
-              医学影像任务，设计多模态混合 CV 框架，利用混合 loss 训练完成分类。
-            </div>
-            <div class="highlight">
-              <i class="fas fa-cloud" style="color: var(--accent); margin-right: 8px;"></i><strong>阿里天池大数据竞赛全球人工智能技术创新大赛（赛道一）</strong><br />
-              2021 · 银牌（NLP 方向）
-            </div>
-            <div class="highlight">
-              <i class="fas fa-language" style="color: var(--accent); margin-right: 8px;"></i><strong>全国大学生英语竞赛</strong><br />
-              三次获奖：两次三等、一次二等奖
-            </div>
-          </div>
-        </div>
-
-        <div id="skills" class="content-card card">
-          <h2 class="section-title">技术技能</h2>
-          <div class="highlight-list">
-            <div class="highlight"><i class="fas fa-brain" style="color: var(--accent); margin-right: 8px;"></i><strong>ML / DL</strong><br />熟练使用常规机器学习与深度学习技术。</div>
-            <div class="highlight"><i class="fas fa-network-wired" style="color: var(--accent); margin-right: 8px;"></i><strong>GNN</strong><br />熟悉图表征、几何图深度学习、图生成模型及科学计算中的图算法应用；熟悉 ESEN、Eqv2 等势函数类型。</div>
-            <div class="highlight"><i class="fas fa-wave-square" style="color: var(--accent); margin-right: 8px;"></i><strong>Diffusion</strong><br />熟练使用 DDPM、SDE、Bridge model 等方法，关注 conditional generation 与 geometry 结合。</div>
-            <div class="highlight"><i class="fas fa-comments" style="color: var(--accent); margin-right: 8px;"></i><strong>LLM</strong><br />熟练使用 Adapter、LoRA 等微调技术，熟悉 Megatron、SFT、RLHF、多模态对齐与 Agent 相关技术。</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    © <span id="year"></span> 陈水洲 · Built with GitHub Pages
-  </footer>
-
-  <script>
-    // Keep the year updated automatically.
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+            </details>
+          </dd>
+          <dt>阿里天池全球人工智能技术创新大赛</dt>
+          <dd>2021 年赛道一银牌，自然语言处理方向。</dd>
+          <dt>全国大学生英语竞赛</dt>
+          <dd>二等奖一次，三等奖两次。</dd>
+          <dt>上海大学奖学金</dt>
+          <dd>2022 年国家奖学金、计算机学院学业奖学金第一名。</dd>
+          <dt>知识产权</dt>
+          <dd>已公开专利 1 项，软件著作权 3 项。</dd>
+        </dl>
+      </section>
+      <section id="skills">
+        <h2>技术与研究兴趣 <span lang="en">Skills</span></h2>
+        <dl>
+          <dt>图学习与科学计算</dt>
+          <dd>图神经网络、几何深度学习、图生成与图基础模型。关注材料和小分子表征、动力学模拟，以及 eSEN、EquiformerV2 等势函数模型。</dd>
+          <dt>扩散模型与条件生成</dt>
+          <dd>使用 DDPM、随机微分方程与桥模型进行生成建模，关注几何约束下的条件生成与扩散语言模型。</dd>
+          <dt>大语言模型与多模态学习</dt>
+          <dd>使用 Adapter 和 LoRA 微调模型，熟悉 Megatron、监督微调、强化学习和 PPO。关注多模态表征、对齐与科研智能体。</dd>
+          <dt>英语</dt>
+          <dd>雅思 7.5，大学英语六级 607 分。可使用英语进行学术交流与会议报告。</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="wrap foot">
+  <span>© <span id="year">2026</span> 陈水洲 · Shuizhou Chen</span>
+  <div><a href="mailto:shuizhou@shu.edu.cn">shuizhou@shu.edu.cn</a><a href="tel:+8613207120996">+86 132 0712 0996</a><a href="#top">回到顶部</a></div>
+</footer>
+<script>
+(() => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menu = document.getElementById('menu');
+  const links = [...document.querySelectorAll('nav a')];
+  const sections = links.map(a => document.querySelector(a.hash));
+  const setMenu = open => menu.setAttribute('aria-expanded', String(open));
+  menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  let current = -1;
+  function highlight() {
+    let index = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= 110) index = i;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2)
+      index = sections.length - 1;
+    if (index !== current) {
+      if (current >= 0) links[current].removeAttribute('aria-current');
+      links[index].setAttribute('aria-current','location');
+      current = index;
+    }
+  }
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  const entries = [...document.querySelectorAll('.paper')];
+  const more = document.getElementById('more');
+  const preview = 5;
+  function showPapers(group) {
+    const expanded = group === 'all';
+    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.filter === group));
+    entries.forEach((entry, i) => {
+      entry.hidden = group === 'recent' ? i >= preview : !expanded && entry.dataset.topic !== group;
+    });
+    more.hidden = (!expanded && group !== 'recent') || entries.length <= preview;
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded ? '收起论文列表' : '展开全部 ' + entries.length + ' 项成果';
+    highlight();
+  }
+  filters.forEach(filter => filter.onclick = () => showPapers(filter.dataset.filter));
+  more.onclick = () => {
+    const expand = more.getAttribute('aria-expanded') !== 'true';
+    showPapers(expand ? 'all' : 'recent');
+    if (!expand) document.getElementById('publications').scrollIntoView();
+    else entries[preview].querySelector('a')?.focus({preventScroll:true});
+  };
+  window.addEventListener('scroll', highlight, {passive:true});
+  window.addEventListener('resize', highlight);
+  document.documentElement.classList.add('enhanced');
+  showPapers('recent');
+})();
+</script>
+<script>
+// A static, seeded point cloud with two folded surfaces and an outer graph.
+(() => {
+  const canvas = document.getElementById('cell');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const {PI, sin, cos, sqrt, pow} = Math, tau = 2 * PI;
+  let seed = 219;
+  function random() {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  const jitter = () => random() + random() + random() - 1.5;
+  ctx.scale(2, 2);
+  ctx.translate(330, 270);
+  function dot(x, y, r, color) {
+    ctx.beginPath(); ctx.arc(x,y,r,0,tau); ctx.fillStyle = color; ctx.fill();
+  }
+  function glow(x, y, r, color) {
+    const grad = ctx.createRadialGradient(x,y,0,x,y,r);
+    grad.addColorStop(0,color); grad.addColorStop(1,'rgba(156,211,255,0)');
+    dot(x,y,r,grad);
+  }
+  glow(0,0,254,'rgba(130,199,255,.38)');
+  glow(68,-39,165,'rgba(123,228,232,.32)');
+  const graph = [];
+  for (let i=0; i<145; i++) {
+    const t=random()*tau, r=150+random()*147;
+    graph.push([r*1.16*cos(t),r*.88*sin(t),random()]);
+  }
+  for (const [x,y,w] of graph) {
+    for (const [u,v] of graph) {
+      const d = (x-u)**2+(y-v)**2;
+      if (u<x && d<7000 && w>.18) {
+        ctx.lineWidth=.65; ctx.strokeStyle='rgba(61,126,204,'+(.29*(1-d/7400))+')';
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+      }
+    }
+    dot(x,y,.6+2.5*pow(w,6),'rgba(48,119,204,'+(.1+.34*w)+')');
+  }
+  for (let i=0;i<1500;i++) {
+    const t=random()*tau, r=191+jitter()*112;
+    dot(r*1.18*cos(t),r*.87*sin(t),random()*.98,'rgba(31,114,198,'+random()*.48+')');
+  }
+  function surface(a,b,inner) {
+    const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
+    const x=ca*cb,y=sa*cb,z=sb;
+    const fold=sin(4*x+1.7*z)*cos(4*y-1.6*z)+.46*sin(7*y+2*x+z)*sin(6*z-x);
+    const r=(inner?84:177)*(1+.126*fold+.044*sin(8*x+3*y)*cos(7*z-5*y));
+    const u=r*(x*1.07+.08*y*z), v=r*(y*.94+.09*sin(3*x+2*z));
+    return [u*.90-v*.436+(inner?-8:0),u*.436+v*.90+(inner?2:0),z];
+  }
+  function shell(inner, front) {
+    const count=inner?96:133, steps=inner?155:235;
+    for(let j=0;j<count;j++){
+      const b=(j/count)*(PI/2)*(front?1:-1);
+      const points=Math.round(steps*cos(b));
+      for(let i=0;i<points;i++) {
+        const a=(i+.42*(j%2))/points*tau;
+        const [x,y,z]=surface(a,b,inner);
+        const mix=.5+.5*sin(2.6*x/175-1.9*y/175+z*1.6);
+        const shade=inner ? [17,58+64*mix,163+66*mix] : [16,80+98*mix,191+28*mix];
+        const opacity=(inner?.56:.53)*(front?1:.52)*(.41+random()*.73)*(1-.52*Math.abs(z));
+        const radius=(inner?.58:.78)+random()*(inner?.62:.55);
+        dot(x+jitter()*.8,y+jitter()*.8,radius,'rgba('+shade.join(',')+','+opacity+')');
+      }
+    }
+  }
+  function contours(inner) {
+    const n=inner?57:85;
+    for(let j=0;j<n;j++){
+      const a=tau*j/n;
+      ctx.beginPath();
+      for(let i=0;i<=100;i++){
+        const b=PI*(i/100-.5);
+        const [x,y]=surface(a+.33*sin(3*b+.8),b,inner);
+        if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.lineWidth=inner?.53:.57;ctx.strokeStyle=inner?'rgba(23,81,179,.19)':'rgba(30,117,199,.19)';ctx.stroke();
+    }
+  }
+  shell(false,false); contours(false);
+  glow(-15,0,117,'rgba(43,114,233,.50)');
+  shell(true,false);contours(true);shell(true,true);shell(false,true);
+  for(let i=0;i<5000;i++) {
+    const [x,y]=surface(random()*tau,(random()-.5)*PI,random()<.25);
+    dot(x+14*jitter(), y+14*jitter(),random()*1.18,'rgba(17,87,196,'+random()*.5+')');
+  }
+  for (let i=0;i<26;i++) {
+    const [x,y]=surface(random()*tau,(random()-.5)*2,false);
+    const r=random()*3+1;
+    dot(x,y,r+1.2,'rgba(255,255,255,.7)');dot(x,y,r,'rgba(19,95,190,.75)');
+  }
+})();
+</script>
 </body>
 </html>
